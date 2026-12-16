@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090806">
+  <meta name="description" content="Libro digital interactivo para celebrar la llegada del Año Nuevo 2027.">
+  <title>Un nuevo comienzo · Invitación 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="sparkCanvas" aria-hidden="true"></canvas>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+
+  <main class="stage">
+    <p class="top-note">UNA INVITACIÓN PARA COMPARTIR MOMENTOS ESPECIALES</p>
+    <div class="book-wrap" id="bookWrap">
+      <div class="book" id="book" aria-label="Libro digital de invitación">
+        <div class="book-spine" aria-hidden="true"></div>
+        <div class="book-pages" id="bookPages">
+          <section class="page cover active" data-page="0" aria-label="Portada">
+            <div class="cover-inner">
+              <div class="cover-flowers" aria-hidden="true">✿ ❧ ✦ ❧ ✿</div>
+              <p class="cover-kicker">UNA NOCHE · MIL DESEOS</p>
+              <div class="cover-emblem">✧</div>
+              <h1>Feliz <em>Año Nuevo</em><span>2027</span></h1>
+              <div class="gold-rule"><i>✦</i></div>
+              <p class="cover-subtitle">Una celebración para recordar</p>
+              <button class="open-book" id="openBook" type="button">Abrir invitación <span>→</span></button>
+              <div class="cover-bottom">VALERIA &amp; MATEO</div>
+            </div>
+          </section>
+
+          <section class="page" data-page="1" aria-label="Nuestra invitación" aria-hidden="true">
+            <div class="page-content welcome-page">
+              <p class="eyebrow">CON MUCHA ALEGRÍA</p>
+              <h2>Queremos celebrar <em>contigo</em></h2>
+              <div class="small-ornament">✧ ── ♡ ── ✧</div>
+              <div class="couple-photo"><img src="assets/pareja-paisaje.jpg" alt="Pareja junto a un paisaje natural de montaña y lago"></div>
+              <p class="page-copy">Un año termina y otro comienza lleno de nuevas oportunidades. Nos encantaría compartir contigo una noche especial, rodeados de buenos deseos, alegría y momentos inolvidables.</p>
+              <p class="handwritten">¡Estás cordialmente invitado(a)!</p>
+              <span class="page-number">01</span>
+            </div>
+          </section>
+
+          <section class="page" data-page="2" aria-label="Detalles del evento" aria-hidden="true">
+            <div class="page-content details-page">
+              <p class="eyebrow">RESERVA ESTA FECHA</p>
+              <h2>Los detalles de <em>la noche</em></h2>
+              <div class="small-ornament">✧ ── ✦ ── ✧</div>
+              <div class="event-details">
+                <article><span class="event-icon">✧</span><small>FECHA</small><strong>Jueves, 31</strong><span>Diciembre de 2026</span></article>
+                <article><span class="event-icon">◷</span><small>HORA</small><strong>8:30 p. m.</strong><span>Hasta recibir el 2027</span></article>
+                <article><span class="event-icon">⌖</span><small>LUGAR</small><strong>Jardín Mirador</strong><span>Las Palmeras · Puerto Maldonado</span></article>
+              </div>
+              <div class="countdown-box">
+                <p class="eyebrow">FALTA PARA EL NUEVO AÑO</p>
+                <div class="countdown"><div><strong id="days">00</strong><small>DÍAS</small></div><b>:</b><div><strong id="hours">00</strong><small>HORAS</small></div><b>:</b><div><strong id="minutes">00</strong><small>MIN</small></div><b>:</b><div><strong id="seconds">00</strong><small>SEG</small></div></div>
+              </div>
+              <span class="page-number">02</span>
+            </div>
+          </section>
+
+          <section class="page" data-page="3" aria-label="Confirmación y despedida" aria-hidden="true">
+            <div class="page-content final-page">
+              <div class="final-star">✧</div>
+              <p class="eyebrow">TU PRESENCIA HARÁ LA NOCHE MÁS ESPECIAL</p>
+              <h2>¿Nos <em>acompañas?</em></h2>
+              <p class="page-copy">Prepara tus mejores deseos y ven a recibir un nuevo comienzo con nosotros. ¡Será una alegría contar contigo!</p>
+              <button class="confirm-button" id="rsvpButton" type="button">Confirmar asistencia <span>→</span></button>
+              <div class="final-message">Que el nuevo año nos encuentre compartiendo momentos extraordinarios.</div>
+              <div class="small-ornament">✧ ── ♡ ── ✧</div>
+              <p class="signature">Con cariño,<br><strong>Valeria &amp; Mateo</strong></p>
+              <span class="page-number">03</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-controls" id="bookControls" hidden>
+      <button id="prevPage" type="button" aria-label="Página anterior" disabled>← <span>Anterior</span></button>
+      <span id="pageIndicator">Portada</span>
+      <button id="toggleAuto" type="button" aria-pressed="true">Ⅱ <span>Pausar</span></button>
+      <button id="nextPage" type="button" aria-label="Página siguiente"><span>Siguiente</span> →</button>
+    </div>
+    <p class="reading-hint" id="readingHint">Pulsa «Abrir invitación» para comenzar</p>
+  </main>
+
+  <div class="modal-backdrop" id="modal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" type="button" aria-label="Cerrar">×</button>
+      <span class="modal-star">✧</span><p class="eyebrow">NOS ENCANTARÁ VERTE</p>
+      <h2 id="modalTitle">Confirma tu asistencia</h2>
+      <form id="rsvpForm">
+        <label for="guestName">Tu nombre</label><input id="guestName" name="name" type="text" placeholder="Escribe tu nombre" required maxlength="60">
+        <label for="guestCount">¿Cuántas personas asistirán?</label>
+        <select id="guestCount" name="guests"><option value="1">1 persona</option><option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option></select>
+        <button class="confirm-button form-submit" type="submit">Enviar confirmación <span>→</span></button>
+      </form>
+      <p class="form-message" id="formMessage" role="status"></p>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
